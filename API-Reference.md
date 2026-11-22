@@ -4,9 +4,10 @@ The full public surface of `initphp/console`. Behavioural deep-dives are
 linked into the [Building Commands](Commands) and
 [Output & Interaction](Output) sections.
 
-> Signatures are shown as they appear in the source. The library targets
-> **PHP 7.2+**, so it uses PHPDoc (not native types) for `mixed`/union return
-> values. `?Type` nullable hints and scalar parameter/return types are native.
+> Signatures are shown as they appear in the source. The library requires
+> **PHP 8.2+**. Where a signature below carries a `// mixed` comment, the source
+> has no native type and documents it with PHPDoc; `?Type` nullable hints and
+> scalar parameter/return types are native.
 
 **Classes & interfaces**
 
@@ -59,9 +60,12 @@ Registers a command. Two modes:
 
 Returns `$this`. Throws:
 
-- `\InvalidArgumentException` — the class does not exist, is not a `Command`,
-  or (closure mode) the handler is not callable.
-- `\LogicException` — a `Command` class does not set its `$command` name.
+- `\InvalidArgumentException` — class mode: the class does not exist or is not
+  a `Command`.
+- `\LogicException` — class mode: a `Command` class does not set its `$command`
+  name.
+- `\TypeError` — closure mode: `$execute` is not callable. The `?callable`
+  parameter type rejects it before the method body runs.
 
 See [Exceptions](Exceptions).
 

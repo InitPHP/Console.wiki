@@ -4,12 +4,12 @@
 
 | | |
 | --- | --- |
-| PHP | `>=7.2` (tested up to 8.4) |
+| PHP | `^8.2` (CI runs 8.2, 8.3, 8.4 and 8.5) |
 | Extensions | None required; `ext-mbstring` recommended |
 | Runtime dependencies | None |
 
 The package has zero runtime dependencies. Development dependencies
-(PHPUnit, PHPStan, PHP_CodeSniffer) live under `require-dev` and are not
+(PHPUnit, PHPStan, PHP-CS-Fixer) live under `require-dev` and are not
 installed when you depend on `initphp/console` from another project.
 
 `ext-mbstring` is optional: the [table renderer](Tables) uses `mb_strlen()`
@@ -77,8 +77,7 @@ If the autoloader cannot locate the classes, double-check that you ran
 Every pull request runs the QA matrix (coding standards, static analysis,
 unit tests) against:
 
-- PHP 7.2, 7.3, 7.4
-- PHP 8.0, 8.1, 8.2, 8.3, 8.4
+- PHP 8.2, 8.3, 8.4, 8.5
 
 If you discover a regression on a supported version, please
 [file an issue](https://github.com/InitPHP/Console/issues/new) and include the

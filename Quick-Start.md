@@ -163,6 +163,41 @@ before a `:` in the command name:
 php console.php list
 ```
 
+## How dispatch works
+
+`Application::run()`:
+
+1. Reads the token list, from the global `$argv` or from the array you pass.
+2. Drops the script name (`$argv[0]`) and takes the next token as the
+   **command name**. With no command token, `run()` returns `false`.
+3. Wraps the remaining tokens in an [`Input`](Input) object and creates an
+   [`Output`](Output) unless one was injected.
+4. Dispatches:
+   - `help` / `list` renders the command overview.
+   - an unknown name prints `The command was not found.`; `run()` returns `true`.
+   - a registered command with the `--help` argument renders that command's
+     usage.
+   - any other registered command runs its handler. For a class-based command
+     the declared arguments are validated first.
+
+## Injecting output
+
+The constructor accepts an optional `Output` as its third argument. Back it
+with an in-memory stream to capture everything a command prints:
+
+```php
+use InitPHP\Console\Output;
+
+$stream = fopen('php://memory', 'r+');
+$console = new Application('Acme CLI', '1.0.0', new Output($stream));
+$console->run(['bin/console', 'greet', '--name=Ada']);
+
+rewind($stream);
+echo stream_get_contents($stream);
+```
+
+See [Testing Commands](Recipe-Testing-Commands) for a full test harness.
+
 ## Where to go next
 
 - [Commands](Commands) — closures vs. classes, grouping, per-command help.

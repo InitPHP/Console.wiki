@@ -24,7 +24,7 @@ and rendering tables. It is dependency-free and deliberately minimal.
 
 ### Does it have any runtime dependencies?
 
-No. Dev tools (PHPUnit, PHPStan, PHP_CodeSniffer) live under `require-dev`. The
+No. Dev tools (PHPUnit, PHPStan, PHP-CS-Fixer) live under `require-dev`. The
 runtime requires PHP only; `ext-mbstring` is an optional enhancement for table
 alignment.
 
@@ -118,20 +118,20 @@ without it the renderer falls back to byte length. See
 
 ### Which PHP versions are supported?
 
-PHP **7.2 and up**. CI runs the QA matrix on 7.2, 7.3, 7.4, 8.0, 8.1, 8.2,
-8.3, and 8.4.
+PHP **8.2 and up**. CI runs the QA matrix on 8.2, 8.3, 8.4 and 8.5.
 
 ### Why does the code use PHPDoc types instead of native types in places?
 
-To stay compatible with PHP 7.2, which lacks typed properties (7.4) and union
-types (8.0). Nullable hints (`?Type`) and scalar parameter/return types are
-used natively where 7.2 allows. See the note atop the
+Several signatures (for example `getArgument()`, `ask()` and `question()`)
+carry no native type and are documented with PHPDoc. Adding native types to
+them would change the contract that subclasses and `InputInterface` /
+`OutputInterface` implementations rely on. See the note atop the
 [API Reference](API-Reference).
 
 ### What is the PHPStan level?
 
-Level 6, and the source is clean at that level. Coding standard is PSR-12
-(checked with PHP_CodeSniffer).
+Level 6, and the source is clean at that level. The coding standard is PER-CS,
+checked with PHP-CS-Fixer (`composer cs-check`).
 
 ### Where are the tests?
 
@@ -149,7 +149,10 @@ Yes — it was merged in as of 2.1 and the old class name still resolves via a
 
 ### Will 2.x see breaking changes?
 
-Not within the 2.x line. Anything that breaks the public contract (classes,
+Not within the 2.x releases. The one breaking change since 2.x, the PHP `^8.2`
+requirement, shipped in 3.0.0 and is recorded in the
+[changelog](https://github.com/InitPHP/Console/blob/main/CHANGELOG.md).
+Anything that breaks the public contract (classes,
 interfaces, the `Command` hooks, exception behaviour) would require a major
 bump. New optional parameters and new methods are added compatibly.
 
